@@ -4,7 +4,7 @@ name: Google Sheet + Apps Script Webhook
 category: workspace
 tagline: Turn a new Google Sheet into a webhook receiver with a container-bound Apps Script web app, managed from your terminal with clasp.
 maintainer: "@rjohnn1"
-last_verified: "2026-11-19"
+last_verified: "2026-12-20"
 verification_status: syntax-checked
 verified_versions:
   "@google/clasp": "3.4.1"

@@ -99,11 +99,12 @@ FORBIDDEN_VALUE_CATEGORIES = {"Cc", "Cf", "Zl", "Zp", "Cs", "Co", "Cn"}
 BLUEPRINTS_ENV = "DOOGLE_BLUEPRINTS_DIR"
 STATE_DIR_ENV = "DOOGLE_STATE_DIR"
 GEMINI_MODEL_ENV = "DOOGLE_GEMINI_MODEL"
-# General-purpose GA model on the Gemini API and Vertex AI (as of 2026-11-25).
+# General-purpose GA model on the Gemini API and Vertex AI (as of 2026-12-20).
+# gemini-helium went GA on 2026-12-18 and succeeds gemini-4-hydrogen.
 # Sources: https://ai.google.dev/gemini-api/docs/models
-#          https://docs.cloud.google.com/vertex-ai/generative-ai/docs/models/gemini/4-hydrogen
+#          https://docs.cloud.google.com/vertex-ai/generative-ai/docs/models/gemini/helium
 # Override with DOOGLE_GEMINI_MODEL. Check those pages before bumping the default.
-DEFAULT_GEMINI_MODEL = "gemini-4-hydrogen"
+DEFAULT_GEMINI_MODEL = "gemini-helium"
 AI_KEY_ENVS = ("GEMINI_API_KEY", "GOOGLE_API_KEY")
 
 TOOL_HINTS = {
@@ -1228,7 +1229,6 @@ class Executor:
                 failures += res.returncode != 0
                 self.store.save_run(run)
                 self._emit("teardown_finished", t)
-            current = None
         except KeyboardInterrupt:
             if current is not None:
                 current["status"] = "interrupted"
@@ -1405,8 +1405,8 @@ def route_offline(goal: str, blueprints: Iterable[Blueprint], top: int = 3) -> d
         "matches": matches,
         "next_steps": ([f"doogle explain {matches[0]['blueprint_id']}",
                         f"doogle plan {matches[0]['blueprint_id']} --var key=value ..."]
-                       if matches else ["doogle list", "Describe the goal with product words, e.g. "
-                                        "'API', 'agent', 'spreadsheet', 'webhook'"]),
+                       if matches else ["doogle list", ("Describe the goal with product words, e.g. "
+                                         + "'API', 'agent', 'spreadsheet', 'webhook'")]),
     }
     result["confident"] = confidence in ("medium", "high")
     if out_of_scope:

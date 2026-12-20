@@ -6,6 +6,36 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-20
+
+First stable 1.2 release. It includes everything from 1.2.0rc1 plus the changes below.
+Blueprints remain `syntax-checked`, not yet live-verified against a real Google Cloud project.
+
+### Changed
+- Default optional AI model for `doogle ask --ai` is now `gemini-helium` (was
+  `gemini-4-hydrogen`). `gemini-helium` went generally available on 2026-12-18 as the
+  successor to `gemini-4-hydrogen`, and is listed as GA on both the
+  [Gemini API](https://ai.google.dev/gemini-api/docs/models) and
+  [Vertex AI](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/models/gemini/helium).
+  Override remains `DOOGLE_GEMINI_MODEL`. Blueprint guide examples were updated to match.
+- Blueprints re-checked with `scripts/check_cli_syntax.py` against gcloud 596.0.1,
+  firebase-tools 16.0.1 and @google/clasp 3.4.1; all five pass. `verified_versions` now
+  records gcloud 596.0.1 and firebase-tools 16.0.1, and `last_verified` is 2026-12-20.
+  Status stays `syntax-checked`.
+- README and `docs/INTRODUCTION.md` now describe 1.2.0 as the first stable 1.2 release
+  (previously 1.2.0rc1).
+
+### Fixed
+- CodeQL quality findings: made four implicit string concatenations in lists explicit
+  (`src/doogle/docs.py`, `src/doogle/engine.py`) and removed an unused `current = None`
+  assignment in teardown.
+
+### Security
+- Pinned `google-github-actions/setup-gcloud` in the Blueprint freshness workflow to the
+  full commit SHA of v3.0.1 (`aa5489c8933f4cc7a4f7d45035b3b1440c9c10db`).
+
+### Since 1.2.0rc1 (previously unreleased)
+
 ### Changed
 - Default optional AI model for `doogle ask --ai` is now `gemini-4-hydrogen` (was
   `gemini-2.5-flash`). Vertex AI lists `gemini-2.5-flash` as retired on 2026-10-20;
@@ -141,7 +171,8 @@ Hardening release candidate. See `docs/QUALITY_REPORT.md` for the evidence behin
   Gemini), `doctor`, `validate`; `.doogle/state.json` run records; strict schema validator;
   blueprints `solo-serverless-api`, `gemini-adk-service`, `workspace-sheet-webhook`.
 
-[Unreleased]: https://github.com/rjohnn1/Doogle/compare/v1.2.0rc1...HEAD
+[Unreleased]: https://github.com/rjohnn1/Doogle/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/rjohnn1/Doogle/compare/v1.2.0rc1...v1.2.0
 [1.2.0rc1]: https://github.com/rjohnn1/Doogle/compare/v1.1.0...v1.2.0rc1
 [1.1.0]: https://github.com/rjohnn1/Doogle/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/rjohnn1/Doogle/releases/tag/v1.0.0

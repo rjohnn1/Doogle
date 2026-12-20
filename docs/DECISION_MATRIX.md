@@ -6,11 +6,11 @@ Pick the smallest stack that fits. Every row links to a guide; every blueprint l
 
 | Blueprint | Category | Best for | Consider first instead | Google services | Public endpoint | High-risk steps | Manual steps | Tools | Verification |
 |---|---|---|---|---|---|---|---|---|---|
-| [`ai-studio-to-vertex`](../blueprints/ai-studio-to-vertex/GUIDE.md) | ai | You prototyped with a Gemini API key from Google AI Studio and now need IAM-based access, data governance, VPC/region controls or Google Cloud billing and quotas. | A hobby or early prototype that is happy on the Gemini API free tier: stay on AI Studio; Vertex AI has no free model quota. | Vertex AI (Gemini models), IAM service account, Application Default Credentials (ADC), Google AI Studio | no | 1 | 4 | gcloud | syntax-checked, 2026-11-19 |
-| [`gemini-adk-service`](../blueprints/gemini-adk-service/GUIDE.md) | ai | You are building an AI agent (tools, multi-step reasoning, sub-agents) with Google ADK and need it hosted as an API. | You only need a single prompt-and-response call: call the Gemini API directly from your app with the google-genai SDK; no agent framework or server needed. | Vertex AI (Gemini models), Agent Development Kit (ADK), Cloud Run, IAM service account, Cloud Build and Artifact Registry | no | 1 | 0 | gcloud | syntax-checked, 2026-11-19 |
-| [`solo-serverless-api`](../blueprints/solo-serverless-api/GUIDE.md) | compute | You have a small HTTP API or backend (any language with a buildpack or a Dockerfile) and traffic is low or spiky. | Your site is static (HTML/JS only): Firebase Hosting is simpler and cheaper. | Cloud Run, Cloud Build, Artifact Registry | yes | 1 | 0 | gcloud | syntax-checked, 2026-11-19 |
-| [`firebase-auth-mvp`](../blueprints/firebase-auth-mvp/GUIDE.md) | web | You are building a small web app (plain JS, React, Vue, Svelte...) that needs user sign-in and a database, and you want no servers to run. | A static site with no users or data: Firebase Hosting alone (skip Auth and Firestore) is simpler. | Firebase Hosting, Firebase Authentication, Cloud Firestore, Firebase web app registration | yes | 1 | 2 | firebase, gcloud | syntax-checked, 2026-11-19 |
-| [`workspace-sheet-webhook`](../blueprints/workspace-sheet-webhook/GUIDE.md) | workspace | You want form submissions, payment notifications, or IoT pings written straight into a spreadsheet your team already uses. | You only need to collect form answers: Google Forms already writes responses to a Sheet with zero code. | Google Sheets, Apps Script, Apps Script web app deployment, clasp (Command Line Apps Script Projects) | yes | 1 | 2 | clasp | syntax-checked, 2026-11-19 |
+| [`ai-studio-to-vertex`](../blueprints/ai-studio-to-vertex/GUIDE.md) | ai | You prototyped with a Gemini API key from Google AI Studio and now need IAM-based access, data governance, VPC/region controls or Google Cloud billing and quotas. | A hobby or early prototype that is happy on the Gemini API free tier: stay on AI Studio; Vertex AI has no free model quota. | Vertex AI (Gemini models), IAM service account, Application Default Credentials (ADC), Google AI Studio | no | 1 | 4 | gcloud | syntax-checked, 2026-12-20 |
+| [`gemini-adk-service`](../blueprints/gemini-adk-service/GUIDE.md) | ai | You are building an AI agent (tools, multi-step reasoning, sub-agents) with Google ADK and need it hosted as an API. | You only need a single prompt-and-response call: call the Gemini API directly from your app with the google-genai SDK; no agent framework or server needed. | Vertex AI (Gemini models), Agent Development Kit (ADK), Cloud Run, IAM service account, Cloud Build and Artifact Registry | no | 1 | 0 | gcloud | syntax-checked, 2026-12-20 |
+| [`solo-serverless-api`](../blueprints/solo-serverless-api/GUIDE.md) | compute | You have a small HTTP API or backend (any language with a buildpack or a Dockerfile) and traffic is low or spiky. | Your site is static (HTML/JS only): Firebase Hosting is simpler and cheaper. | Cloud Run, Cloud Build, Artifact Registry | yes | 1 | 0 | gcloud | syntax-checked, 2026-12-20 |
+| [`firebase-auth-mvp`](../blueprints/firebase-auth-mvp/GUIDE.md) | web | You are building a small web app (plain JS, React, Vue, Svelte...) that needs user sign-in and a database, and you want no servers to run. | A static site with no users or data: Firebase Hosting alone (skip Auth and Firestore) is simpler. | Firebase Hosting, Firebase Authentication, Cloud Firestore, Firebase web app registration | yes | 1 | 2 | firebase, gcloud | syntax-checked, 2026-12-20 |
+| [`workspace-sheet-webhook`](../blueprints/workspace-sheet-webhook/GUIDE.md) | workspace | You want form submissions, payment notifications, or IoT pings written straight into a spreadsheet your team already uses. | You only need to collect form answers: Google Forms already writes responses to a Sheet with zero code. | Google Sheets, Apps Script, Apps Script web app deployment, clasp (Command Line Apps Script Projects) | yes | 1 | 2 | clasp | syntax-checked, 2026-12-20 |
 
 Verification levels: `simulated` = run only against stub CLIs; `syntax-checked` = every subcommand and flag checked against the recorded CLI versions' `--help`; `live` = run end to end against a real throwaway project. See GOVERNANCE.md.
 
@@ -33,7 +33,7 @@ Move a Gemini app from an AI Studio API key to Vertex AI with IAM, Application D
 
 **Cost:** Vertex AI bills Gemini per input and output token, by model, with no free model quota, and needs a billing account. Enabling the API and creating the service account cost nothing by themselves. Compare the official Vertex AI generative AI pricing page with Gemini API pricing and set a budget alert before switching traffic.
 
-**Verified:** syntax-checked on 2026-11-19 (gcloud 594.0.0, python 3.13.5). Maintainer: @rjohnn1
+**Verified:** syntax-checked on 2026-12-20 (gcloud 596.0.1, python 3.13.5). Maintainer: @rjohnn1
 
 Try it: `doogle explain ai-studio-to-vertex` then `doogle plan ai-studio-to-vertex`
 
@@ -56,7 +56,7 @@ Deploy an Agent Development Kit (ADK) agent backed by Gemini on Vertex AI as a p
 
 **Cost:** Gemini on Vertex AI is billed per input and output token and varies a lot by model; agents that loop or call tools can use many tokens per request. Cloud Run, Cloud Build and Artifact Registry have free tiers and then bill by usage. There is no free model quota on Vertex AI, so set a billing budget alert and check the official Vertex AI generative AI pricing page.
 
-**Verified:** syntax-checked on 2026-11-19 (gcloud 594.0.0, python 3.13.5). Maintainer: @rjohnn1
+**Verified:** syntax-checked on 2026-12-20 (gcloud 596.0.1, python 3.13.5). Maintainer: @rjohnn1
 
 Try it: `doogle explain gemini-adk-service` then `doogle plan gemini-adk-service`
 
@@ -80,7 +80,7 @@ Ship a containerised HTTP API from source to Cloud Run with scale-to-zero, no Do
 
 **Cost:** Cloud Run, Cloud Build and Artifact Registry each have a free tier that typically covers a low-traffic side project; usage beyond it is billed per request, CPU and memory time, build minutes and stored image size. A billing account must be linked to the project. Check the official Cloud Run pricing page and set a budget alert before going public.
 
-**Verified:** syntax-checked on 2026-11-19 (gcloud 594.0.0, python 3.13.5). Maintainer: @rjohnn1
+**Verified:** syntax-checked on 2026-12-20 (gcloud 596.0.1, python 3.13.5). Maintainer: @rjohnn1
 
 Try it: `doogle explain solo-serverless-api` then `doogle plan solo-serverless-api`
 
@@ -104,7 +104,7 @@ Launch a small web MVP with sign-in, a Firestore database locked down by securit
 
 **Cost:** Hosting, Authentication and Firestore all have no-cost quotas on the Spark plan that usually cover an MVP; usage beyond them (storage, transfer, document reads and writes, some sign-in methods such as phone/SMS) needs the pay-as-you-go Blaze plan. Check the official Firebase pricing page and set a budget alert before launch.
 
-**Verified:** syntax-checked on 2026-11-19 (firebase-tools 15.37.0, gcloud 594.0.0, python 3.13.5). Maintainer: @rjohnn1
+**Verified:** syntax-checked on 2026-12-20 (firebase-tools 16.0.1, gcloud 596.0.1, python 3.13.5). Maintainer: @rjohnn1
 
 Try it: `doogle explain firebase-auth-mvp` then `doogle plan firebase-auth-mvp`
 
@@ -127,6 +127,6 @@ Turn a new Google Sheet into a webhook receiver with a container-bound Apps Scri
 
 **Cost:** No additional charge for consumer Google accounts or Workspace plans; usage is limited by Apps Script quotas (executions, runtime, URL fetch calls) which are lower on consumer accounts than on Workspace accounts. Check the official Apps Script quotas page for current limits.
 
-**Verified:** syntax-checked on 2026-11-19 (@google/clasp 3.4.1, python 3.13.5). Maintainer: @rjohnn1
+**Verified:** syntax-checked on 2026-12-20 (@google/clasp 3.4.1, python 3.13.5). Maintainer: @rjohnn1
 
 Try it: `doogle explain workspace-sheet-webhook` then `doogle plan workspace-sheet-webhook`

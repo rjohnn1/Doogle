@@ -4,13 +4,13 @@ name: Graduate a Gemini Prototype from AI Studio to Vertex AI
 category: ai
 tagline: Move a Gemini app from an AI Studio API key to Vertex AI with IAM, Application Default Credentials and a least-privilege runtime service account, with no code rewrite.
 maintainer: "@rjohnn1"
-last_verified: "2026-11-19"
+last_verified: "2026-12-20"
 verification_status: syntax-checked
 verified_versions:
-  gcloud: "594.0.0"
+  gcloud: "596.0.1"
   python: "3.13.5"
 verification_notes: >-
-  Every subcommand and flag was checked against the installed gcloud 594.0.0 --help output with scripts/check_cli_syntax.py, and the full plan/apply/verify/teardown flow was run against stub CLIs in the test suite. It has NOT yet been run against a live Google Cloud project; expect first-run issues such as missing permissions or IAM propagation delays, and please report them with the drift issue template.
+  Every subcommand and flag was checked against the installed gcloud 596.0.1 --help output with scripts/check_cli_syntax.py, and the full plan/apply/verify/teardown flow was run against stub CLIs in the test suite. It has NOT yet been run against a live Google Cloud project; expect first-run issues such as missing permissions or IAM propagation delays, and please report them with the drift issue template.
 keywords:
   - ai studio
   - aistudio

@@ -4,14 +4,14 @@ name: Firebase Auth MVP (Hosting + Authentication + Firestore)
 category: web
 tagline: Launch a small web MVP with sign-in, a Firestore database locked down by security rules, and global static hosting on a free web.app domain.
 maintainer: "@rjohnn1"
-last_verified: "2026-11-19"
+last_verified: "2026-12-20"
 verification_status: syntax-checked
 verified_versions:
-  gcloud: "594.0.0"
-  firebase-tools: "15.37.0"
+  gcloud: "596.0.1"
+  firebase-tools: "16.0.1"
   python: "3.13.5"
 verification_notes: >-
-  Every subcommand and flag was checked against the installed gcloud 594.0.0 and firebase-tools 15.37.0 --help output with scripts/check_cli_syntax.py, and the full plan/apply/verify/teardown flow was run against stub CLIs in the test suite. It has NOT yet been run against a live Google Cloud project; expect first-run issues such as missing permissions or IAM propagation delays, and please report them with the drift issue template.
+  Every subcommand and flag was checked against the installed gcloud 596.0.1 and firebase-tools 16.0.1 --help output with scripts/check_cli_syntax.py, and the full plan/apply/verify/teardown flow was run against stub CLIs in the test suite. It has NOT yet been run against a live Google Cloud project; expect first-run issues such as missing permissions or IAM propagation delays, and please report them with the drift issue template.
 keywords:
   - firebase
   - mvp

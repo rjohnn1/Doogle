@@ -44,11 +44,11 @@ def render_decision_matrix(catalog: Catalog) -> str:
         "",
         "# Decision matrix",
         "",
-        "Pick the smallest stack that fits. Every row links to a guide; every blueprint lists the "
-        "simpler or cheaper alternatives to consider first.",
+        ("Pick the smallest stack that fits. Every row links to a guide; every blueprint lists the "
+         + "simpler or cheaper alternatives to consider first."),
         "",
-        "| Blueprint | Category | Best for | Consider first instead | Google services | Public endpoint | "
-        "High-risk steps | Manual steps | Tools | Verification |",
+        ("| Blueprint | Category | Best for | Consider first instead | Google services | Public endpoint | "
+         + "High-risk steps | Manual steps | Tools | Verification |"),
         "|---|---|---|---|---|---|---|---|---|---|",
     ]
     for bp in bps:
@@ -62,9 +62,9 @@ def render_decision_matrix(catalog: Catalog) -> str:
             f"{', '.join(t for t in bp.required_tools() if t not in ('test', 'curl')) or '-'} | "
             f"{bp.verification_status}, {bp.last_verified} |"
         )
-    lines += ["", "Verification levels: `simulated` = run only against stub CLIs; `syntax-checked` = every "
-              "subcommand and flag checked against the recorded CLI versions' `--help`; `live` = run end to end "
-              "against a real throwaway project. See GOVERNANCE.md.", ""]
+    lines += ["", ("Verification levels: `simulated` = run only against stub CLIs; `syntax-checked` = every "
+               + "subcommand and flag checked against the recorded CLI versions' `--help`; `live` = run end to end "
+               + "against a real throwaway project. See GOVERNANCE.md."), ""]
     for bp in bps:
         lines += [f"## {bp.name} (`{bp.id}`)", "", bp.tagline, "", "**Use it when**", ""]
         lines += [f"- {_cell(w)}" for w in bp.when_to_use]

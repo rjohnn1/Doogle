@@ -24,7 +24,7 @@ deep and reliable on a small set of patterns and makes adding more a one-folder 
 
 Works from AI coding agents like [Google Antigravity](https://antigravity.google/): see [AGENTS.md](AGENTS.md) and the [agent guide](docs/USING_WITH_AGENTS.md).
 
-> **Status (1.2.0rc1).** This is a public release candidate. All five
+> **Status (1.2.0).** This is the first stable 1.2 release. All five
 > shipped blueprints are `syntax-checked` against recorded CLI versions; none have been run
 > end-to-end against a live Google Cloud project yet. Linux is the well-tested platform;
 > Windows and macOS are not fully verified. Invited reviewers: start with
@@ -48,11 +48,11 @@ $ doogle teardown latest --apply --approve-high-risk                     # clean
 
 | Blueprint | What you get | Consider first instead | Public? | Verification | Try it |
 |---|---|---|---|---|---|
-| [**Graduate a Gemini Prototype from AI Studio to Vertex AI**](blueprints/ai-studio-to-vertex/GUIDE.md) | Move a Gemini app from an AI Studio API key to Vertex AI with IAM, Application Default Credentials and a least-privilege runtime service account, with no code rewrite. | A hobby or early prototype that is happy on the Gemini API free tier: stay on AI Studio; Vertex AI has no free model quota. | no | syntax-checked (2026-11-19) | `doogle plan ai-studio-to-vertex` |
-| [**Gemini ADK Agent Service on Cloud Run + Vertex AI**](blueprints/gemini-adk-service/GUIDE.md) | Deploy an Agent Development Kit (ADK) agent backed by Gemini on Vertex AI as a private Cloud Run service with its own least-privilege identity. | You only need a single prompt-and-response call: call the Gemini API directly from your app with the google-genai SDK; no agent framework or server needed. | no | syntax-checked (2026-11-19) | `doogle plan gemini-adk-service` |
-| [**Solo Serverless API on Cloud Run**](blueprints/solo-serverless-api/GUIDE.md) | Ship a containerised HTTP API from source to Cloud Run with scale-to-zero, no Dockerfile required. | Your site is static (HTML/JS only): Firebase Hosting is simpler and cheaper. | yes | syntax-checked (2026-11-19) | `doogle plan solo-serverless-api` |
-| [**Firebase Auth MVP (Hosting + Authentication + Firestore)**](blueprints/firebase-auth-mvp/GUIDE.md) | Launch a small web MVP with sign-in, a Firestore database locked down by security rules, and global static hosting on a free web.app domain. | A static site with no users or data: Firebase Hosting alone (skip Auth and Firestore) is simpler. | yes | syntax-checked (2026-11-19) | `doogle plan firebase-auth-mvp` |
-| [**Google Sheet + Apps Script Webhook**](blueprints/workspace-sheet-webhook/GUIDE.md) | Turn a new Google Sheet into a webhook receiver with a container-bound Apps Script web app, managed from your terminal with clasp. | You only need to collect form answers: Google Forms already writes responses to a Sheet with zero code. | yes | syntax-checked (2026-11-19) | `doogle plan workspace-sheet-webhook` |
+| [**Graduate a Gemini Prototype from AI Studio to Vertex AI**](blueprints/ai-studio-to-vertex/GUIDE.md) | Move a Gemini app from an AI Studio API key to Vertex AI with IAM, Application Default Credentials and a least-privilege runtime service account, with no code rewrite. | A hobby or early prototype that is happy on the Gemini API free tier: stay on AI Studio; Vertex AI has no free model quota. | no | syntax-checked (2026-12-20) | `doogle plan ai-studio-to-vertex` |
+| [**Gemini ADK Agent Service on Cloud Run + Vertex AI**](blueprints/gemini-adk-service/GUIDE.md) | Deploy an Agent Development Kit (ADK) agent backed by Gemini on Vertex AI as a private Cloud Run service with its own least-privilege identity. | You only need a single prompt-and-response call: call the Gemini API directly from your app with the google-genai SDK; no agent framework or server needed. | no | syntax-checked (2026-12-20) | `doogle plan gemini-adk-service` |
+| [**Solo Serverless API on Cloud Run**](blueprints/solo-serverless-api/GUIDE.md) | Ship a containerised HTTP API from source to Cloud Run with scale-to-zero, no Dockerfile required. | Your site is static (HTML/JS only): Firebase Hosting is simpler and cheaper. | yes | syntax-checked (2026-12-20) | `doogle plan solo-serverless-api` |
+| [**Firebase Auth MVP (Hosting + Authentication + Firestore)**](blueprints/firebase-auth-mvp/GUIDE.md) | Launch a small web MVP with sign-in, a Firestore database locked down by security rules, and global static hosting on a free web.app domain. | A static site with no users or data: Firebase Hosting alone (skip Auth and Firestore) is simpler. | yes | syntax-checked (2026-12-20) | `doogle plan firebase-auth-mvp` |
+| [**Google Sheet + Apps Script Webhook**](blueprints/workspace-sheet-webhook/GUIDE.md) | Turn a new Google Sheet into a webhook receiver with a container-bound Apps Script web app, managed from your terminal with clasp. | You only need to collect form answers: Google Forms already writes responses to a Sheet with zero code. | yes | syntax-checked (2026-12-20) | `doogle plan workspace-sheet-webhook` |
 
 5 blueprints. Full comparison: [docs/DECISION_MATRIX.md](docs/DECISION_MATRIX.md).
 <!-- doogle:gallery:end -->
@@ -152,9 +152,9 @@ doogle ask --ai "I need a backend for a mobile app with a chat assistant"
 ```
 
 Without a key, without the extra, or on any API error, Doogle falls back to offline routing and
-says so. The default model is `gemini-4-hydrogen`, the current general-purpose generally-available
-Gemini 4 model on the [Gemini API](https://ai.google.dev/gemini-api/docs/models) and
-[Vertex AI](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/models/gemini/4-hydrogen).
+says so. The default model is `gemini-helium`, the current general-purpose generally-available
+Gemini model (GA since 2026-12-18, succeeding `gemini-4-hydrogen`) on the [Gemini API](https://ai.google.dev/gemini-api/docs/models) and
+[Vertex AI](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/models/gemini/helium).
 Override it with `DOOGLE_GEMINI_MODEL`, and check those official model pages for newer stable IDs.
 
 ## For coding agents

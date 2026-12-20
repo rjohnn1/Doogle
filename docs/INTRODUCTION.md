@@ -17,7 +17,7 @@ runs, and records a teardown for what *this run* created. It is a decision guide
 plus dry-run-first setup blueprints, not a wrapper for every Google product and
 not a replacement for Terraform or Pulumi.
 
-Five blueprints ship in this release candidate:
+Five blueprints ship in this release:
 
 - `solo-serverless-api` — source-to-Cloud-Run HTTP API, scale-to-zero
 - `firebase-auth-mvp` — Hosting + Authentication + Firestore
@@ -74,7 +74,7 @@ back to the maintainer is perfect.
 
 ## Known limitations
 
-This is **1.2.0rc1**, a release candidate, not a finished public launch.
+This is **1.2.0**, the first stable 1.2 release.
 
 - **No live Google Cloud verification yet.** All five blueprints are
   `syntax-checked` against recorded CLI versions and pass with stub CLIs.

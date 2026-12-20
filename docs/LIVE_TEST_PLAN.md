@@ -24,7 +24,7 @@ gcloud auth application-default login     # only needed for the ADK / Vertex blu
 firebase login                            # firebase-auth-mvp only
 clasp login                               # workspace-sheet-webhook only (use a test Google account)
 
-pip install "doogle==1.2.0rc1"            # or an editable install of the commit under test
+pip install "doogle==1.2.0"            # or an editable install of the commit under test
 doogle --version && doogle doctor         # must be OK / WARN only, never FAIL
 gcloud --version; firebase --version; clasp --version   # record these in the evidence
 ```

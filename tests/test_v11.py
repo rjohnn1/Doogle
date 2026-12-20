@@ -23,7 +23,7 @@ TODAY = date(2026, 11, 19)
 def test_version_matches_pyproject():
     pyproject = (REPO / "pyproject.toml").read_text(encoding="utf-8")
     assert f'version = "{__version__}"' in pyproject
-    assert __version__ == "1.2.0rc1"
+    assert __version__ == "1.2.0"
 
 
 # --------------------------------------------------------------------------- validator module
